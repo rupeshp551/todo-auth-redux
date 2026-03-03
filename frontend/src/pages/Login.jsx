@@ -60,6 +60,7 @@ const Login = () => {
                                     }
                                 })}
                             />
+                            {errors.email && <p className='text-xs text-red-600 font-semibold'>{errors.email.message}</p>}
                         </div>
                         <div>
                             <label className="font-medium"> Password </label>
@@ -74,6 +75,7 @@ const Login = () => {
                                     },
                                 })}
                             />
+                            {errors.password && <p className='text-xs text-red-600 font-semibold'>{errors.password.message}</p>}
                         </div>
                         {/* <div className="flex items-center justify-between text-sm">
                             <div className="flex items-center gap-x-3">

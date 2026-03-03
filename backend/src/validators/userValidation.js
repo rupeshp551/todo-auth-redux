@@ -1,12 +1,13 @@
 import yup from "yup";
 
 export const userValidationSchema = yup.object({
-    username: yup.string().trim().required().min(3, "Username must be atleast 3 characters")
+    username: yup.string().trim().required("Username cannot be empty")
+    .min(3, "Username must be atleast 3 characters")
     .max(20, "Username cannot be longer than 20 characters"),
 
-    email: yup.string().required().email("Invalid email format"),
+    email: yup.string().required("Email cannot be empty").email("Invalid email format"),
 
-    password: yup.string().trim().required().min(5, "Password must be atleast 5 characters")
+    password: yup.string().trim().required("Password cannot be empty").min(5, "Password must be atleast 5 characters")
     .max(15, "Password cannot be longer than 15 characters")
 });
 

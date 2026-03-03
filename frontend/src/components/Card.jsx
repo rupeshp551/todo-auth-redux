@@ -2,8 +2,6 @@ import React, { useState } from 'react'
 import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import { Link } from 'react-router-dom';
-import toast from "react-hot-toast"
-import axios from "axios"
 import DeleteModal from './DeleteModal';
 import { useDispatch } from 'react-redux';
 import { deleteTodo } from '../features/todo/todoThunks';

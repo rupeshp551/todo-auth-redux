@@ -23,8 +23,18 @@ const Register = () => {
                 toast.success(response.data.message)
             }
         } catch (error) {
-            toast.error(error.response.data.message)
-            console.log("There was an unexpected error:", error.response.data.message)
+            // toast.error(error.response.data.message || "There was an unexpected error")
+            // console.log("There was an unexpected error:", error.response.data)
+
+            const errData = error.response?.data;
+            
+            console.log("API Error:", errData);
+            
+            if (errData?.errors) {
+                errData.errors.forEach((err) => toast.error(err));
+            } else {
+                toast.error(errData?.message || "Something went wrong");
+            }
         }
     }
 
@@ -122,6 +132,7 @@ const Register = () => {
                                         }
                                     })}
                                 />
+                                {errors.password && <p className='text-xs text-red-600 font-semibold'>{errors.password.message}</p>}
                             </div>
                             <button
                                 type="submit"

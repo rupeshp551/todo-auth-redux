@@ -6,7 +6,7 @@ export const todoValidationSchema = yup.object({
     .trim()
     .min(3, "Title must be atleast 3 characters")
     .max(30, "Title cannot be more than 30 characters")
-    .required()
+    .required("Title cannot be empty")
 })
 
 export const validateTodo = (schema) => async(req, res, next) => {
