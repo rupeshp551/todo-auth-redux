@@ -30,6 +30,7 @@ export const createTodo = async (req, res) => {
     const duplicate = await Todo.aggregate([
       {
         $match: {
+          userId: req.userId,
           title: { $regex: `^${title}$`, $options: "i" } // case-insensitive exact match
         }
       }
